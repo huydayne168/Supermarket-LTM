@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.smgame.clientfx.controllers.LobbyController"
+            prefWidth="750"
+            prefHeight="450"
+            stylesheets="@../styles/style.css"
+            style="-fx-background-color: linear-gradient(to bottom right, #FFFFFF, #E3F2FD);">
+
+    <!-- ======= THANH TRÊN ======= -->
+    <top>
+        <HBox spacing="12"
+              alignment="CENTER"
+              style="-fx-padding: 10; -fx-background-color: #3498DB;">
+            <Label fx:id="userLabel"
+                   text="👋 Xin chào, User!"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+            <Button text="Tạo phòng"
+                    onAction="#onCreateRoom"
+                    style="-fx-background-color: #27AE60; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+            <Button text="Tham gia phòng"
+                    onAction="#onJoinRoom"
+                    style="-fx-background-color: #F39C12; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+            <Button text="Đăng xuất"
+                    onAction="#onLogout"
+                    style="-fx-background-color: #E74C3C; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <!-- ======= KHU VỰC CHÍNH ======= -->
+    <center>
+        <HBox spacing="20"
+              alignment="CENTER"
+              style="-fx-padding: 20;">
+
+            <!-- Danh sách người chơi -->
+            <VBox spacing="10" alignment="TOP_CENTER">
+                <Label text="Người chơi online" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <ListView fx:id="listPlayers" prefWidth="200" prefHeight="300"/>
+            </VBox>
+
+            <!-- Danh sách phòng -->
+            <VBox spacing="10" alignment="TOP_CENTER">
+                <Label text="Phòng chơi" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <ListView fx:id="listRooms" prefWidth="300" prefHeight="300"/>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

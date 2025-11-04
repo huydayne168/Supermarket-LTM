@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.smgame.clientfx.controllers.LobbyController"
+            stylesheets="@../styles/style.css"
+            prefWidth="700" prefHeight="400">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER" style="-fx-padding: 10;">
+            <Label text="Xin chào,"/>
+            <Label fx:id="userLabel" style="-fx-font-weight: bold;"/>
+            <Button text="Tạo phòng" onAction="#onCreateRoom"/>
+            <Button text="Tham gia phòng" onAction="#onJoinRoom"/>
+        </HBox>
+    </top>
+
+    <center>
+        <SplitPane>
+            <VBox>
+                <Label text="Người chơi online" styleClass="subtitle"/>
+                <ListView fx:id="playerList"/>
+            </VBox>
+            <VBox>
+                <Label text="Phòng chơi" styleClass="subtitle"/>
+                <ListView fx:id="roomList"/>
+            </VBox>
+        </SplitPane>
+    </center>
+</BorderPane>
+

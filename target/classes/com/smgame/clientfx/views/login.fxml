@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.smgame.clientfx.controllers.LoginController"
+      alignment="CENTER"
+      spacing="12"
+      prefWidth="400"
+      prefHeight="300"
+      style="-fx-background-color: linear-gradient(to bottom right, #E8F0FE, #FFFFFF);">
+
+    <Label text="ĐĂNG NHẬP" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;"/>
+
+    <TextField fx:id="usernameField"
+               promptText="Tên đăng nhập"
+               maxWidth="250"/>
+
+    <PasswordField fx:id="passwordField"
+                   promptText="Mật khẩu"
+                   maxWidth="250"/>
+
+    <Button text="Đăng nhập"
+            onAction="#onLogin"
+            prefWidth="150"
+            style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+    <Button text="Đăng ký tài khoản"
+            onAction="#onGoRegister"
+            prefWidth="150"
+            style="-fx-background-color: #3498DB; -fx-text-fill: white;"/>
+
+    <Label fx:id="statusLabel"
+           textFill="red"
+           style="-fx-padding: 10 0 0 0; -fx-font-size: 12px;"/>
+</VBox>

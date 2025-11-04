@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.smgame.clientfx.controllers.GameController"
+            prefWidth="900" prefHeight="600"
+            style="-fx-background-color: linear-gradient(to bottom right, #FFFFFF, #E3F2FD);">
+
+    <!-- ======= THANH TRÊN: THÔNG TIN ĐƠN HÀNG + THỜI GIAN ======= -->
+    <top>
+        <HBox spacing="20" alignment="CENTER">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <Label text="Đơn hàng:" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Label fx:id="lblOrder" text="Sữa x2, Táo x1" style="-fx-font-size: 16px; -fx-text-fill: #333;"/>
+
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label text="Thời gian:" style="-fx-font-size: 16px;"/>
+            <Label fx:id="lblTime" text="30s" style="-fx-font-size: 16px; -fx-text-fill: red; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <!-- ======= KHU TRUNG TÂM: KỆ HÀNG + GIỎ HÀNG ======= -->
+    <center>
+        <HBox spacing="30" alignment="CENTER">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <!-- KỆ HÀNG -->
+            <GridPane fx:id="gridShelves" hgap="15" vgap="15" alignment="CENTER"
+                      style="-fx-background-color: #F8FAFF; -fx-border-color: #B0BEC5; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 20;">
+                <!-- Các sản phẩm sẽ được load bằng code -->
+            </GridPane>
+
+            <!-- GIỎ HÀNG -->
+            <VBox spacing="10" alignment="TOP_CENTER"
+                  style="-fx-background-color: #FFFFFF; -fx-border-color: #90A4AE; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 15;">
+                <Label text="Giỏ hàng" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                <ListView fx:id="cartList" prefWidth="200" prefHeight="300"/>
+                <Button text="Submit"
+                        onAction="#onSubmit"
+                        style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+            </VBox>
+        </HBox>
+    </center>
+
+    <!-- ======= THANH DƯỚI: ĐIỂM + NÚT THOÁT ======= -->
+    <bottom>
+        <HBox spacing="20" alignment="CENTER">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <Label text="Điểm:" style="-fx-font-size: 16px;"/>
+            <Label fx:id="lblScore" text="0" style="-fx-font-size: 18px; -fx-text-fill: green; -fx-font-weight: bold;"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Thoát game"
+                    onAction="#onExit"
+                    style="-fx-background-color: #E74C3C; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
